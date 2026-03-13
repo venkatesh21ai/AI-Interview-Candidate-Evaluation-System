@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auralis AI Interview Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand-panel">
+        <p class="eyebrow">Real-time multi-modal hiring intelligence</p>
+        <h1>Auralis Interview Studio</h1>
+        <p class="lede">
+          End-to-end AI interview orchestration with built-in synthetic training data, an explainable scoring model,
+          resume intelligence, live transcript capture, and executive-ready evaluation reports.
+        </p>
+      </div>
+
+      <section class="sidebar-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">System readiness</p>
+            <h2>Model + dataset status</h2>
+          </div>
+          <span id="modelStatusBadge" class="pill success">Booting</span>
+        </div>
+        <div class="metric-grid compact">
+          <article class="metric-tile">
+            <span>Training Rows</span>
+            <strong id="trainingRowsMetric">0</strong>
+          </article>
+          <article class="metric-tile">
+            <span>Roles</span>
+            <strong id="roleCountMetric">0</strong>
+          </article>
+          <article class="metric-tile">
+            <span>Model Accuracy</span>
+            <strong id="modelAccuracyMetric">0%</strong>
+          </article>
+          <article class="metric-tile">
+            <span>Signals</span>
+            <strong id="signalCoverageMetric">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <p class="eyebrow">Interview pipeline</p>
+        <ol class="pipeline-list">
+          <li>Configure role and interview style</li>
+          <li>Load or paste candidate background</li>
+          <li>Capture transcript, audio, and video signals</li>
+          <li>Score answers with the local evaluation model</li>
+          <li>Export the final recruiter report</li>
+        </ol>
+      </section>
+
+      <section class="sidebar-card">
+        <p class="eyebrow">Built-in assets</p>
+        <div id="datasetSummary" class="stack-list"></div>
+      </section>
+    </aside>
+
+    <main class="main-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Interview command center</p>
+          <h2>Professional candidate evaluation across resume, text, voice, and video evidence</h2>
+          <p>
+            Use the built-in dataset or demo candidates immediately. The platform trains a lightweight local model on
+            synthetic hiring scenarios and uses it to produce competency scores, risk flags, and a hiring decision.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="newSessionBtn" class="btn primary">Start Session</button>
+          <button id="sampleCandidateBtn" class="btn secondary">Load Demo Candidate</button>
+          <button id="exportReportBtn" class="btn secondary">Export Report</button>
+        </div>
+      </section>
+
+      <section class="top-grid">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Configuration</p>
+              <h3>Candidate briefing</h3>
+            </div>
+          </div>
+          <form class="form-grid" id="candidateForm">
+            <label>
+              Candidate name
+              <input id="candidateName" type="text" placeholder="Aarav Mehta">
+            </label>
+            <label>
+              Email
+              <input id="candidateEmail" type="email" placeholder="candidate@company.com">
+            </label>
+            <label>
+              Role track
+              <select id="roleSelect"></select>
+            </label>
+            <label>
+              Interview mode
+              <select id="modeSelect">
+                <option value="balanced">Balanced panel</option>
+                <option value="technical">Technical depth</option>
+                <option value="behavioral">Behavioral lens</option>
+                <option value="executive">Executive readiness</option>
+              </select>
+            </label>
+            <label class="span-2">
+              Resume or portfolio text
+              <textarea id="resumeText" rows="7" placeholder="Paste CV, LinkedIn summary, portfolio notes, or recruiter intake notes."></textarea>
+            </label>
+            <div class="span-2 upload-panel">
+              <label class="upload-label" for="resumeUpload">
+                Upload resume file
+                <input id="resumeUpload" type="file" accept=".txt,.md,.rtf,.json">
+              </label>
+              <p id="resumeUploadStatus" class="helper-copy">Supported in-browser formats: .txt, .md, .rtf, .json</p>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Role intelligence</p>
+              <h3 id="roleTitle">Role dataset</h3>
+            </div>
+            <span id="modeBadge" class="pill">Balanced</span>
+          </div>
+          <div id="roleOverview" class="stack-list"></div>
+          <div id="focusTags" class="tag-row"></div>
+        </article>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Candidate intelligence</p>
+              <h3>Resume parsing</h3>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-tile">
+              <span>Experience Signals</span>
+              <strong id="experienceMetric">0</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Role Match</span>
+              <strong id="resumeMatchMetric">0%</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Resume Score</span>
+              <strong id="resumeScoreMetric">0%</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Leadership Markers</span>
+              <strong id="leadershipMetric">0</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Delivery Metrics</span>
+              <strong id="deliveryMetric">0</strong>
+            </article>
+          </div>
+          <div id="resumeInsights" class="stack-list"></div>
+        </article>
+
+        <article class="panel media-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Live multi-modal capture</p>
+              <h3>Camera, microphone, transcript</h3>
+            </div>
+            <button id="mediaToggleBtn" class="btn secondary">Enable Camera + Mic</button>
+          </div>
+          <div class="media-layout">
+            <div class="video-stage">
+              <video id="cameraPreview" autoplay muted playsinline></video>
+              <div class="video-status">
+                <span id="cameraStatus" class="pill dark">Camera off</span>
+                <span id="micStatus" class="pill dark">Microphone off</span>
+              </div>
+            </div>
+            <div class="transcript-column">
+              <div class="inline-actions">
+                <button id="speechToggleBtn" class="btn tertiary">Speech-to-text</button>
+                <button id="recordToggleBtn" class="btn tertiary">Record clip</button>
+                <button id="syncTranscriptBtn" class="btn tertiary">Use transcript</button>
+              </div>
+              <textarea id="transcriptInput" rows="10" placeholder="Live transcript appears here when supported. Manual notes are also accepted."></textarea>
+              <div id="captureNotes" class="stack-list compact-list"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="interview-grid">
+        <article class="panel question-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Interview engine</p>
+              <h3 id="questionHeading">Generate a session to begin</h3>
+            </div>
+            <div class="inline-actions tight">
+              <button id="prevQuestionBtn" class="btn tertiary">Previous</button>
+              <button id="nextQuestionBtn" class="btn tertiary">Next</button>
+            </div>
+          </div>
+          <div class="question-strip">
+            <span id="questionCompetency" class="pill">Competency</span>
+            <span id="questionDifficulty" class="pill">Difficulty</span>
+            <span id="questionTiming" class="pill">0 min</span>
+          </div>
+          <p id="questionText" class="question-text">Create a session to load the curated interview flow.</p>
+          <div class="panel inset">
+            <p class="label-heading">Evaluator benchmark</p>
+            <p id="questionBenchmark" class="muted-copy">Role benchmarks will appear here.</p>
+          </div>
+          <label>
+            Candidate answer
+            <textarea id="answerInput" rows="9" placeholder="Write the answer here, or sync from the transcript."></textarea>
+          </label>
+          <div class="inline-actions">
+            <button id="scoreAnswerBtn" class="btn primary">Score Answer</button>
+            <button id="clearAnswerBtn" class="btn tertiary">Clear Draft</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Evaluation output</p>
+              <h3>Hiring recommendation</h3>
+            </div>
+            <span id="sessionStateBadge" class="pill">Idle</span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-tile">
+              <span>Avg. Score</span>
+              <strong id="averageScoreMetric">0</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Answered</span>
+              <strong id="answeredMetric">0</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Questions</span>
+              <strong id="questionCountMetric">0</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Recordings</span>
+              <strong id="recordingMetric">0</strong>
+            </article>
+          </div>
+          <div id="recommendationCard" class="decision-card neutral">
+            <span>Decision</span>
+            <strong>Awaiting scored answers</strong>
+            <p>Score at least one answer to compute the final hiring posture.</p>
+          </div>
+          <div id="scoreBars" class="bar-list"></div>
+          <div id="decisionInsights" class="stack-list"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Live interview</p>
+              <h3>Real-time session monitor</h3>
+            </div>
+            <span id="liveInterviewBadge" class="pill">Waiting</span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-tile">
+              <span>Elapsed</span>
+              <strong id="liveElapsedMetric">00:00</strong>
+            </article>
+            <article class="metric-tile">
+              <span>Current Confidence</span>
+              <strong id="liveConfidenceMetric">0%</strong>
+            </article>
+          </div>
+          <div id="liveConfidencePanel" class="decision-card neutral">
+            <span>Live interview</span>
+            <strong>Confidence signal not active yet</strong>
+            <p>Start the session and begin typing or speaking to see the live confidence trend.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Candidate ranking</p>
+              <h3>Auto final ranking</h3>
+            </div>
+          </div>
+          <div id="rankingList" class="history-list"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Model transparency</p>
+              <h3>Feature contribution</h3>
+            </div>
+          </div>
+          <div id="modelInsights" class="stack-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Interview ledger</p>
+              <h3>Question-by-question review</h3>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./src/data.js"></script>
+  <script src="./src/model.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
